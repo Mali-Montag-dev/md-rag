@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><title>RAG Workflow</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:1000px;margin:30px auto;padding:0 20px;color:#222}
+.legend{background:#f5f5f5;padding:12px 16px;border-radius:8px;line-height:1.8} .mermaid{direction:ltr;text-align:center}</style></head>
+<body>
+<h1>תרשים זרימה: RAG Workflow</h1>
+<div class="legend">
+<b>מלבן</b> = Step &nbsp;|&nbsp; <b>מעוין</b> = Step שמקבל החלטת ניתוב &nbsp;|&nbsp; <b>טקסט על החץ</b> = ה-Event שנשלח והתנאי<br>
+Steps שקוראים ל-LLM: route, structured, rewrite, synthesize. השאר: קוד רגיל / Pinecone / Rerank.<br>
+State משותף: השאלה המקורית, הניסוחים שנוסו, הקטעים שנאספו, המסלול שנבחר, יומן הריצה.
+</div>
+<pre class="mermaid">
+flowchart TD
+    S([StartEvent]) --> V[validate<br/>קלט ריק / קצר / ארוך]
+    V -->|לא תקין| X([StopEvent])
+    V -->|RouteEvent| R{route<br/>Router - LLM}
+    R -->|StructuredQueryEvent| ST[structured<br/>LLM -> שאילתה -> קוד -> LLM]
+    ST -->|יש תשובה| X
+    ST -->|אין פריטים / לא עונה<br/>QueryEvent| RT
+    R -->|QueryEvent| RT[retrieve<br/>Pinecone top 15]
+    RT -->|RetrievedEvent| E{evaluate<br/>Rerank + סינון}
+    E -->|יש מספיק<br/>SynthesizeEvent| SY[synthesize<br/>LLM]
+    E -->|אין תוצאות / ביטחון נמוך<br/>RewriteEvent| RW[rewrite<br/>LLM: ניסוח חדש, באנגלית]
+    E -->|נגמרו הניסיונות| X
+    RW -->|QueryEvent| RT
+    SY -->|NO_ANSWER<br/>RewriteEvent| RW
+    SY -->|תשובה| X
+</pre>
+<script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+mermaid.initialize({startOnLoad:true, flowchart:{htmlLabels:true}});
+</script>
+</body></html>

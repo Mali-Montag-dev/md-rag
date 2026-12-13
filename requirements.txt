@@ -1,0 +1,7 @@
+llama-index-core>=0.14
+llama-index-embeddings-cohere>=0.10
+llama-index-llms-cohere>=0.10
+llama-index-vector-stores-pinecone>=0.10
+llama-index-postprocessor-cohere-rerank
+gradio>=6
+python-dotenv

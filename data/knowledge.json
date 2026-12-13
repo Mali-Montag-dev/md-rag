@@ -1,0 +1,2055 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-13T22:35:07+02:00",
+  "sources": [
+    {
+      "tool": "kiro",
+      "files": [
+        {
+          "path": ".kiro\\steering\\product.md",
+          "last_modified": "2026-12-03T22:32:59",
+          "hash": "sha256:d30e19fcd35b41f01e2c2898f925a6d12458918510bb0e85d71ee885eac8f93a"
+        },
+        {
+          "path": ".kiro\\steering\\structure.md",
+          "last_modified": "2026-12-03T22:32:59",
+          "hash": "sha256:b2c07ec10cab2425c34af8cc89bf387c2250f82dbb042642b1842a33cdef675e"
+        },
+        {
+          "path": ".kiro\\steering\\tech.md",
+          "last_modified": "2026-12-03T22:32:59",
+          "hash": "sha256:9cf528ab393e17e1cde4e1f4c2175fa931febb82d9d1607af651e4f6ba2bb839"
+        },
+        {
+          "path": ".kiro\\steering\\specs\\ui-english-translation.md",
+          "last_modified": "2026-12-13T22:20:48",
+          "hash": "sha256:ffe1d9844b43a2b52c0fa5c0a407712db44d326b2ab0acd5bddf48481bdad223"
+        }
+      ]
+    },
+    {
+      "tool": "claude_code",
+      "files": [
+        {
+          "path": "HomeDesign\\CLAUDE.md",
+          "last_modified": "2026-12-03T22:32:59",
+          "hash": "sha256:65e69360fadb4c99c13c78c28f32a43df8151886e08f27e19cfc87775493f101"
+        },
+        {
+          "path": "HomeDesign\\.claude\\docs\\decisions.md",
+          "last_modified": "2026-12-03T22:32:59",
+          "hash": "sha256:3d290f138f43237481ad6706ec214e7ad489bfbaa37c58c88b303127b226681a"
+        },
+        {
+          "path": "HomeDesign\\.claude\\docs\\open-issues.md",
+          "last_modified": "2026-12-03T22:32:59",
+          "hash": "sha256:51bf1b34ed8257430383ddddd0c1f153e2bb836268aeb2b5401e05b852562184"
+        },
+        {
+          "path": "HomeDesign\\.claude\\docs\\project-notes.md",
+          "last_modified": "2026-12-03T22:32:59",
+          "hash": "sha256:b5f9e0db0b49ea860c58088600e2aff1f6c2af668993bb90a8d7136b4b7de91f"
+        },
+        {
+          "path": "HomeDesign\\.claude\\docs\\warnings.md",
+          "last_modified": "2026-12-03T22:32:59",
+          "hash": "sha256:ecc77bfc4f059ffc4bc9e239bc772f30a7f82d7fd609c8bcd476d62a50221a58"
+        }
+      ]
+    }
+  ],
+  "items": {
+    "decision": [
+      {
+        "type": "decision",
+        "title": "שימוש ב-ID כתחליף ל-CreatedAt",
+        "summary": "החלטה להשתמש ב-ID בסדר יורד כתחליף ל-CreatedAt למיון 'החדשים ביותר' מכיוון ש-CreatedAt לא נחשף ב-API.",
+        "tags": [
+          "api",
+          "data"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro\\steering\\product.md",
+          "anchor": "Known limitations (product scope)",
+          "line_range": [
+            40,
+            46
+          ]
+        },
+        "observed_at": "2026-12-13T18:50:59",
+        "id": "dec-001"
+      },
+      {
+        "type": "decision",
+        "title": "שימוש ב-Database-First",
+        "summary": "עריכת סכמת ה-SQL ידנית וחידוש ה-scaffolding ל-DAL/Models, ללא שימוש ב-EF Migrations.",
+        "tags": [
+          "db",
+          "backend"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro\\steering\\structure.md",
+          "anchor": "Key conventions",
+          "line_range": [
+            126,
+            133
+          ]
+        },
+        "observed_at": "2026-12-13T18:52:35",
+        "id": "dec-002"
+      },
+      {
+        "type": "decision",
+        "title": "בחירת ORM וניהול מסד נתונים",
+        "summary": "נבחר EF Core 9 בגישת Database-First ללא שימוש ב-Migrations.",
+        "tags": [
+          "db",
+          "backend"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro\\steering\\tech.md",
+          "anchor": "Backend",
+          "line_range": [
+            7,
+            18
+          ]
+        },
+        "observed_at": "2026-12-13T18:52:03",
+        "id": "dec-003"
+      },
+      {
+        "type": "decision",
+        "title": "שפה וכוון טקסט",
+        "summary": "נבחרה שפה עברית (RTL) לכל הטקסט המוצג למשתמש, כולל הודעות שגיאה ותוויות מיון.",
+        "tags": [
+          "ui",
+          "rtl",
+          "i18n"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro\\steering\\tech.md",
+          "anchor": "UI / UX conventions",
+          "line_range": [
+            149,
+            157
+          ]
+        },
+        "observed_at": "2026-12-13T18:52:03",
+        "id": "dec-004"
+      },
+      {
+        "type": "decision",
+        "title": "פלטת צבעים",
+        "summary": "הוגדרה פלטת צבעים ב-CSS variables ב-styles.css, כולל צבעים ראשיים וטוקנים לאפור וסכנה.",
+        "tags": [
+          "ui",
+          "design"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro\\steering\\tech.md",
+          "anchor": "UI / UX conventions",
+          "line_range": [
+            149,
+            157
+          ]
+        },
+        "observed_at": "2026-12-13T18:52:03",
+        "id": "dec-005"
+      },
+      {
+        "type": "decision",
+        "title": "פונטים",
+        "summary": "נבחרו הפונטים Heebo (ראשי) ו-Rubik, נטענים מ-Google Fonts.",
+        "tags": [
+          "ui",
+          "design"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro\\steering\\tech.md",
+          "anchor": "UI / UX conventions",
+          "line_range": [
+            149,
+            157
+          ]
+        },
+        "observed_at": "2026-12-13T18:52:03",
+        "id": "dec-006"
+      },
+      {
+        "type": "decision",
+        "title": "החלפת טקסטים לעברית",
+        "summary": "הוחלט להחליף את כל הטקסטים בעברית בממשק המשתמש לאנגלית, למעט הודעות אימות DTO.",
+        "tags": [
+          "ui",
+          "i18n"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro\\steering\\specs\\ui-english-translation.md",
+          "anchor": "1. Goal",
+          "line_range": [
+            7,
+            12
+          ]
+        },
+        "observed_at": "2026-12-13T22:20:48",
+        "id": "dec-007"
+      },
+      {
+        "type": "decision",
+        "title": "שימוש ב-localeCompare עם 'he' למיון שמות מוצרים",
+        "summary": "החלטה להמשיך להשתמש ב-localeCompare עם 'he' למיון שמות מוצרים, גם לאחר תרגום הממשק לאנגלית, מכיוון שהנתונים עצמם נשארים בעברית.",
+        "tags": [
+          "data",
+          "i18n"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro\\steering\\specs\\ui-english-translation.md",
+          "anchor": "4.5 `pages/shop/shop.ts` — inline strings",
+          "line_range": [
+            137,
+            148
+          ]
+        },
+        "observed_at": "2026-12-13T22:20:48",
+        "id": "dec-008"
+      },
+      {
+        "type": "decision",
+        "title": "שימוש ב-second person נייטרלי באנגלית",
+        "summary": "בחירה להשתמש ב-second person נייטרלי באנגלית (\"you\") במקום בצורת הנקבה העברית, עקב היעדר הבדלי מין באנגלית.",
+        "tags": [
+          "ui",
+          "i18n"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro\\steering\\specs\\ui-english-translation.md",
+          "anchor": "5. Feminine second person",
+          "line_range": [
+            270,
+            275
+          ]
+        },
+        "observed_at": "2026-12-13T22:20:48",
+        "id": "dec-009"
+      },
+      {
+        "type": "decision",
+        "title": "השארת שמות קטגוריות וחדרים בעברית",
+        "summary": "החלטה להשאיר שמות קטגוריות, חדרים וחנויות בעברית במסד הנתונים ובממשק, ללא תרגום לאנגלית בשלב זה.",
+        "tags": [
+          "data",
+          "ui",
+          "i18n"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro\\steering\\specs\\ui-english-translation.md",
+          "anchor": "6. Data vs. UI strings",
+          "line_range": [
+            276,
+            287
+          ]
+        },
+        "observed_at": "2026-12-13T22:20:48",
+        "id": "dec-010"
+      },
+      {
+        "type": "decision",
+        "title": "שימוש ב-Database-First",
+        "summary": "החלטה להשתמש בגישת Database-First, בה מבנה הבסיס מוגדר תחילה ב-SQL, וממנו נוצרים המודלים ב-EF Core.",
+        "tags": [
+          "db",
+          "backend"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\CLAUDE.md",
+          "anchor": "Database",
+          "line_range": [
+            30,
+            35
+          ]
+        },
+        "observed_at": "2026-12-13T18:15:05",
+        "id": "dec-011"
+      },
+      {
+        "type": "decision",
+        "title": "הפרדה בין שרת ללקוח",
+        "summary": "השרת הוא Web API ב-ASP.NET Core 9, והלקוח הוא אפליקציית Angular 22 נפרדת שמדברת איתו ב-HTTP/JSON.",
+        "tags": [
+          "architecture"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\decisions.md",
+          "anchor": "1. הפרדה בין שרת ללקוח",
+          "line_range": [
+            11,
+            14
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:11",
+        "id": "dec-012"
+      },
+      {
+        "type": "decision",
+        "title": "חלוקה לשכבות עם DTO משותף",
+        "summary": "ארבעה פרויקטים: API, BLL, DAL, ו-DTO משותף ל-API ול-BLL.",
+        "tags": [
+          "architecture"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\decisions.md",
+          "anchor": "2. חלוקה לשכבות: API ← BLL ← DAL, ופרויקט DTO משותף",
+          "line_range": [
+            15,
+            22
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:11",
+        "id": "dec-013"
+      },
+      {
+        "type": "decision",
+        "title": "ממשקים בתוך השכבות",
+        "summary": "הממשקים מוגדרים בתוך תיקיות השכבות עצמן, לא בפרויקטים נפרדים.",
+        "tags": [
+          "architecture",
+          "code-style"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\decisions.md",
+          "anchor": "3. הממשקים יושבים בתוך השכבות (`BLL/IBLL`, `DAL/IDAL`)",
+          "line_range": [
+            23,
+            26
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:11",
+        "id": "dec-014"
+      },
+      {
+        "type": "decision",
+        "title": "הזרקת תלויות ב-Scoped",
+        "summary": "כל ה-Repositories והשירותים נרשמים כ-AddScoped.",
+        "tags": [
+          "backend",
+          "concurrency"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\decisions.md",
+          "anchor": "4. הזרקת תלויות (DI) ב-Scoped",
+          "line_range": [
+            27,
+            32
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:11",
+        "id": "dec-015"
+      },
+      {
+        "type": "decision",
+        "title": "גישת Database-First",
+        "summary": "הסכמה נכתבה ידנית ב-SQL, המודלים נוצרו ב-Scaffold, אין Migrations.",
+        "tags": [
+          "db"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\decisions.md",
+          "anchor": "5. גישת Database-First",
+          "line_range": [
+            35,
+            38
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:11",
+        "id": "dec-016"
+      },
+      {
+        "type": "decision",
+        "title": "מיפוי ידני במקום AutoMapper",
+        "summary": "מתודות הרחבה ב-ProductMapper.cs מבצעות את המיפוי.",
+        "tags": [
+          "backend",
+          "code-style"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\decisions.md",
+          "anchor": "14. מיפוי ידני במקום AutoMapper",
+          "line_range": [
+            97,
+            100
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:11",
+        "id": "dec-017"
+      },
+      {
+        "type": "decision",
+        "title": "Optimistic Concurrency",
+        "summary": "הלקוח שולח RowVersion בעדכון, השרת בודק שינויים.",
+        "tags": [
+          "backend",
+          "concurrency"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\decisions.md",
+          "anchor": "16. Optimistic Concurrency",
+          "line_range": [
+            111,
+            116
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:11",
+        "id": "dec-018"
+      },
+      {
+        "type": "decision",
+        "title": "בקרים דקים ללא לוגיקה",
+        "summary": "הבקרים רק קוראים לשירות ומחזירים תשובה, ללא try/catch ולוגיקה. כל הלוגיקה בשכבת ה-BLL.",
+        "tags": [
+          "backend",
+          "architecture"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\decisions.md",
+          "anchor": "18. בקרים דקים",
+          "line_range": [
+            129,
+            132
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:11",
+        "id": "dec-019"
+      },
+      {
+        "type": "decision",
+        "title": "טיפול גלובלי בשגיאות",
+        "summary": "שימוש ב-GlobalExceptionHandler עם שלושה סוגי חריגים מותאמים (404, 400, 409) וטיפול בשגיאות לא צפויות (500).",
+        "tags": [
+          "backend",
+          "errors"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\decisions.md",
+          "anchor": "19. טיפול גלובלי בשגיאות: חריגים מותאמים וחריגים לא צפויים",
+          "line_range": [
+            133,
+            142
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:11",
+        "id": "dec-020"
+      },
+      {
+        "type": "decision",
+        "title": "וולידציה בשתי רמות",
+        "summary": "DataAnnotations על DTO לבדיקות פשוטות, ובדיקות עסקיות ב-BLL.",
+        "tags": [
+          "backend",
+          "validation"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\decisions.md",
+          "anchor": "21. ולידציה בשתי רמות",
+          "line_range": [
+            152,
+            157
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:11",
+        "id": "dec-021"
+      },
+      {
+        "type": "decision",
+        "title": "DTO נפרד לעדכון",
+        "summary": "UpdateProductDto יורש מ-CreateProductDto ומוסיף RowVersion כשדה חובה.",
+        "tags": [
+          "backend",
+          "data"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\decisions.md",
+          "anchor": "23. DTO נפרד לעדכון שיורש מ-DTO של יצירה",
+          "line_range": [
+            162,
+            165
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:11",
+        "id": "dec-022"
+      },
+      {
+        "type": "decision",
+        "title": "Standalone Components ו-Signals",
+        "summary": "שימוש ב-Standalone Components ו-Signals לניהול מצב ב-Angular.",
+        "tags": [
+          "frontend",
+          "design"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\decisions.md",
+          "anchor": "25. Standalone Components ו-Signals",
+          "line_range": [
+            174,
+            177
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:11",
+        "id": "dec-023"
+      },
+      {
+        "type": "decision",
+        "title": "withComponentInputBinding",
+        "summary": "פרמטרים מה-URL מגיעים לרכיב כ-input() ללא הצורך ב-ActivatedRoute.",
+        "tags": [
+          "frontend",
+          "design"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\decisions.md",
+          "anchor": "26. `withComponentInputBinding()`",
+          "line_range": [
+            178,
+            181
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:11",
+        "id": "dec-024"
+      },
+      {
+        "type": "decision",
+        "title": "גלילה לראש הדף בניווט",
+        "summary": "בכל מעבר דף הגלילה חוזרת לראש הדף.",
+        "tags": [
+          "frontend",
+          "ui"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\decisions.md",
+          "anchor": "27. `withInMemoryScrolling({ scrollPositionRestoration: 'top' })`",
+          "line_range": [
+            182,
+            185
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:11",
+        "id": "dec-025"
+      },
+      {
+        "type": "decision",
+        "title": "רכיב טופס אחד להוספה ולעריכה",
+        "summary": "ProductForm משרת גם הוספה וגם עריכה, עם מצב עריכה לפי קיום id.",
+        "tags": [
+          "frontend",
+          "ui"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\decisions.md",
+          "anchor": "28. רכיב טופס אחד להוספה ולעריכה",
+          "line_range": [
+            186,
+            189
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:11",
+        "id": "dec-026"
+      },
+      {
+        "type": "decision",
+        "title": "Reactive Forms עם ולידציות זהות לשרת",
+        "summary": "וולידציות בטופס תואמות לשרת, עם משוב מיידי למשתמש.",
+        "tags": [
+          "frontend",
+          "validation"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\decisions.md",
+          "anchor": "29. Reactive Forms עם ולידציות זהות לשרת",
+          "line_range": [
+            190,
+            193
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:11",
+        "id": "dec-027"
+      },
+      {
+        "type": "decision",
+        "title": "פענוח שגיאות שרת בטופס",
+        "summary": "טיפול בשגיאות שרת בטופס עם הודעות ברורות.",
+        "tags": [
+          "frontend",
+          "errors"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\decisions.md",
+          "anchor": "30. פענוח שגיאות שרת בטופס (`readServerError`)",
+          "line_range": [
+            194,
+            200
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:11",
+        "id": "dec-028"
+      },
+      {
+        "type": "decision",
+        "title": "שפה עיצובית: שחור ולבן בסגנון SHEIN",
+        "summary": "העיצוב מבוסס על רשת צפופה של מוצרים עם סרגל סינון בצד, צבעים מוגדרים כמשתנים ב-CSS, גופן Heebo/Rubik, ו-favicon 'HD'.",
+        "tags": [
+          "design",
+          "ui"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\decisions.md",
+          "anchor": "39א. שפה עיצובית: שחור ולבן, בסגנון SHEIN",
+          "line_range": [
+            260,
+            271
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:11",
+        "id": "dec-029"
+      },
+      {
+        "type": "decision",
+        "title": "אין הרשמה או משתמשים",
+        "summary": "האתר פועל ללא הרשמה, התחברות או טבלת משתמשים, למעט 'מצב מנהלת'.",
+        "tags": [
+          "auth",
+          "backend"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\decisions.md",
+          "anchor": "39ב. בלי הרשמה ובלי משתמשים",
+          "line_range": [
+            272,
+            275
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:11",
+        "id": "dec-030"
+      },
+      {
+        "type": "decision",
+        "title": "כתיבה בלשון נקבה",
+        "summary": "כל ההודעות והטקסטים באתר נכתבים בלשון נקבה.",
+        "tags": [
+          "i18n",
+          "ui"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\decisions.md",
+          "anchor": "40. פנייה בלשון נקבה",
+          "line_range": [
+            276,
+            279
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:11",
+        "id": "dec-031"
+      },
+      {
+        "type": "decision",
+        "title": "אתר השראה ללא סל קניות",
+        "summary": "האתר משמש כקטלוג השראה, ללא סל קניות, עם הפניה לחנויות המקוריות.",
+        "tags": [
+          "design",
+          "frontend"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\decisions.md",
+          "anchor": "41. האתר הוא אתר השראה, לא חנות",
+          "line_range": [
+            280,
+            283
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:11",
+        "id": "dec-032"
+      },
+      {
+        "type": "decision",
+        "title": "סצנות מתחלפות בדף הבית",
+        "summary": "סצנות של חדרים עם מוצרים מתחלפות כל 7 שניות, עם פס התקדמות ועצירה במעבר עכבר.",
+        "tags": [
+          "ui",
+          "frontend"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\decisions.md",
+          "anchor": "42. דף הבית: \"סצנות\" מתחלפות לפי חדר",
+          "line_range": [
+            284,
+            291
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:11",
+        "id": "dec-033"
+      },
+      {
+        "type": "decision",
+        "title": "עיגולי חדרים ופס 'חדש באתר'",
+        "summary": "עיגולי חדרים עם תמונות ממוצרים או מהחדר, ופס עם 10 המוצרים האחרונים.",
+        "tags": [
+          "ui",
+          "images"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\decisions.md",
+          "anchor": "43. עיגולי חדרים ופס \"חדש באתר\"",
+          "line_range": [
+            292,
+            297
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:11",
+        "id": "dec-034"
+      },
+      {
+        "type": "decision",
+        "title": "מצבי טעינה ושגיאה",
+        "summary": "שלד טעינה, הודעות שגיאה, דף 404, ותגית 'אזל במלאי' למוצרים לא זמינים.",
+        "tags": [
+          "errors",
+          "ui"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\decisions.md",
+          "anchor": "44. מצבי טעינה ושגיאה בכל דף",
+          "line_range": [
+            298,
+            305
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:11",
+        "id": "dec-035"
+      },
+      {
+        "type": "decision",
+        "title": "שימוש ב-Database First ב-EF Core",
+        "summary": "הוחלט להשתמש בגישת Database First ב-Entity Framework Core 9, שבה המסד נתונים קיים מראש והמודלים נוצרים ממנו.",
+        "tags": [
+          "db",
+          "backend"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\project-notes.md",
+          "anchor": "טכנולוגיות וסביבה",
+          "line_range": [
+            9,
+            15
+          ]
+        },
+        "observed_at": "2026-12-13T18:39:22",
+        "id": "dec-036"
+      }
+    ],
+    "rule": [
+      {
+        "type": "rule",
+        "title": "ניהול חדרים, קטגוריות וחנויות",
+        "summary": "ניהול חדרים, קטגוריות וחנויות מתבצע רק דרך סקריפטים של SQL, ללא ממשק ניהול.",
+        "tags": [
+          "db",
+          "config"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro\\steering\\product.md",
+          "anchor": "Known limitations (product scope)",
+          "line_range": [
+            40,
+            46
+          ]
+        },
+        "observed_at": "2026-12-13T18:50:59",
+        "id": "rule-001"
+      },
+      {
+        "type": "rule",
+        "title": "מיקום ממשקים בשכבות",
+        "summary": "ממשקים (Interfaces) נמצאים בתוך תיקיות ה-BLL/IBLL ו-DAL/IDAL, ולא בפרויקטים נפרדים.",
+        "tags": [
+          "backend",
+          "architecture"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro\\steering\\structure.md",
+          "anchor": "Key conventions",
+          "line_range": [
+            126,
+            133
+          ]
+        },
+        "observed_at": "2026-12-13T18:52:35",
+        "id": "rule-002"
+      },
+      {
+        "type": "rule",
+        "title": "ניהול שגיאות אחיד",
+        "summary": "חובה להשתמש ב-AppExceptions המוגדרות ב-BLL/Exceptions/AppExceptions.cs לטיפול בשגיאות.",
+        "tags": [
+          "errors",
+          "backend"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro\\steering\\tech.md",
+          "anchor": "Error handling",
+          "line_range": [
+            31,
+            42
+          ]
+        },
+        "observed_at": "2026-12-13T18:52:03",
+        "id": "rule-003"
+      },
+      {
+        "type": "rule",
+        "title": "כתיבת טקסטים בטופס",
+        "summary": "בטופס יש לפנות למשתמש בגוף שני נקבה (למשל \"בדקי\", \"נסי\").",
+        "tags": [
+          "ui",
+          "design"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro\\steering\\tech.md",
+          "anchor": "UI / UX conventions",
+          "line_range": [
+            149,
+            157
+          ]
+        },
+        "observed_at": "2026-12-13T18:52:03",
+        "id": "rule-004"
+      },
+      {
+        "type": "rule",
+        "title": "עדכון תגיות HTML",
+        "summary": "יש לעדכן את תגיות `lang` ו-`dir` ב-`<html>` ל-`lang=\"en\"` ולהסיר או להחליף את `dir=\"rtl\"` ל-`dir=\"ltr\"`.",
+        "tags": [
+          "ui",
+          "rtl"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro\\steering\\specs\\ui-english-translation.md",
+          "anchor": "3.1 `index.html`",
+          "line_range": [
+            32,
+            43
+          ]
+        },
+        "observed_at": "2026-12-13T22:20:48",
+        "id": "rule-005"
+      },
+      {
+        "type": "rule",
+        "title": "טיפול בשגיאות ב-Backend",
+        "summary": "שירותים חייבים לזרוק רק את סוגי השגיאות המוגדרים ב-AppExceptions.cs, והמערכת תטפל בהמרתתן לקודי HTTP מתאימים.",
+        "tags": [
+          "backend",
+          "errors"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\CLAUDE.md",
+          "anchor": "Backend architecture",
+          "line_range": [
+            36,
+            53
+          ]
+        },
+        "observed_at": "2026-12-13T18:15:05",
+        "id": "rule-006"
+      },
+      {
+        "type": "rule",
+        "title": "מיון ברירת מחדל",
+        "summary": "מוצרים ממוינים לפי שם, חדרים לפי Id, קטגוריות וחנויות לפי שם.",
+        "tags": [
+          "data"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\decisions.md",
+          "anchor": "13. מיון ברירת המחדל",
+          "line_range": [
+            89,
+            94
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:11",
+        "id": "rule-007"
+      },
+      {
+        "type": "rule",
+        "title": "סדר ה-Pipeline",
+        "summary": "UseExceptionHandler ראשון, Swagger רק ב-Development, ו-UseCors לפני MapControllers.",
+        "tags": [
+          "backend",
+          "config"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\decisions.md",
+          "anchor": "20. סדר ה-Pipeline",
+          "line_range": [
+            143,
+            151
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:11",
+        "id": "rule-008"
+      },
+      {
+        "type": "rule",
+        "title": "CORS מוגבל ל-localhost:4200",
+        "summary": "מדיניות CORS מאפשרת רק את כתובת שרת הפיתוח של Angular.",
+        "tags": [
+          "backend",
+          "security"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\decisions.md",
+          "anchor": "22. CORS מוגבל ל-`http://localhost:4200`",
+          "line_range": [
+            158,
+            161
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:11",
+        "id": "rule-009"
+      },
+      {
+        "type": "rule",
+        "title": "הגדרות Prettier",
+        "summary": "הגדרות Prettier כוללות רוחב שורה 100, מירכאות בודדות, ו-parser של Angular ל-HTML.",
+        "tags": [
+          "code-style"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\decisions.md",
+          "anchor": "45. Prettier",
+          "line_range": [
+            306,
+            308
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:11",
+        "id": "rule-010"
+      },
+      {
+        "type": "rule",
+        "title": "אימות ProductUrl מול WebsiteUrl",
+        "summary": "בעת יצירת מוצר, יש לוודא שה-ProductUrl מתחיל ב-WebsiteUrl של החנות הרלוונטית.",
+        "tags": [
+          "validation",
+          "backend"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\project-notes.md",
+          "anchor": "לוגיקה ונקודות חשובות בשרת",
+          "line_range": [
+            41,
+            47
+          ]
+        },
+        "observed_at": "2026-12-13T18:39:22",
+        "id": "rule-011"
+      },
+      {
+        "type": "rule",
+        "title": "חובה לשמור על Lazy Loading במודלים",
+        "summary": "לא לבטל את `UseLazyLoadingProxies()` או להסיר את המאפיינים ה-`virtual` מהמודלים, אחרת גישה לשדות מקוננים ב-`ToDto()` תיכשל.",
+        "tags": [
+          "backend",
+          "db"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\warnings.md",
+          "anchor": "2. `UseLazyLoadingProxies()` ומאפייני `virtual` במודלים",
+          "line_range": [
+            14,
+            18
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:35",
+        "id": "rule-012"
+      },
+      {
+        "type": "rule",
+        "title": "סדר ה-catch ב-`ProductService.UpdateAsync`",
+        "summary": "`DbUpdateConcurrencyException` חייב להופיע לפני `DbUpdateException` כדי למנוע הצגת שגיאת שם כפול בהתנגשות עריכה.",
+        "tags": [
+          "backend",
+          "errors"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\warnings.md",
+          "anchor": "4. סדר ה-catch ב-`ProductService.UpdateAsync`",
+          "line_range": [
+            28,
+            30
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:35",
+        "id": "rule-013"
+      },
+      {
+        "type": "rule",
+        "title": "סדר ה-Middleware ב-`Program.cs`",
+        "summary": "`UseExceptionHandler` חייב להיות ראשון, ו-`UseCors` חייב לבוא לפני `MapControllers`.",
+        "tags": [
+          "backend",
+          "config"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\warnings.md",
+          "anchor": "5. סדר ה-Middleware ב-`Program.cs`",
+          "line_range": [
+            31,
+            36
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:35",
+        "id": "rule-014"
+      },
+      {
+        "type": "rule",
+        "title": "וולידציות חייבות להיות מתואמות בשרת, בלקוח וב-SQL",
+        "summary": "מגבלות על שדות חייבות להיות זהות ב-DataAnnotations, ב-Validators וב-SQL.",
+        "tags": [
+          "validation",
+          "db"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\warnings.md",
+          "anchor": "8. ולידציות כפולות: שרת ולקוח",
+          "line_range": [
+            49,
+            64
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:35",
+        "id": "rule-015"
+      },
+      {
+        "type": "rule",
+        "title": "סדר הרצת סקריפטי SQL",
+        "summary": "יש להריץ את הסקריפטים בסדר הבא: HomeDesignDb.sql, SheinProducts-batch1.sql, DeleteDemoData.sql, AliExpressProducts.sql. חשוב לא לשנות את הסדר כדי למנוע אובדן נתונים.",
+        "tags": [
+          "db"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\warnings.md",
+          "anchor": "23א. סדר הרצת הסקריפטים",
+          "line_range": [
+            136,
+            140
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:35",
+        "id": "rule-016"
+      }
+    ],
+    "warning": [
+      {
+        "type": "warning",
+        "title": "אין אימות ב-API",
+        "summary": "ה-API אינו כולל אימות, מה שמאפשר גישה חופשית לפונקציות הוספה, עריכה ומחיקה.",
+        "tags": [
+          "security",
+          "auth"
+        ],
+        "severity": "high",
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro\\steering\\product.md",
+          "anchor": "Core features",
+          "line_range": [
+            11,
+            21
+          ]
+        },
+        "observed_at": "2026-12-13T18:50:59",
+        "id": "warn-001"
+      },
+      {
+        "type": "warning",
+        "title": "מחיקת פרויקטים ריקים",
+        "summary": "הפרויקטים HomeDesign.IBLL ו-HomeDesign.IDAL הם stubs ריקים עם קובץ Class1.cs בודד - יש למחוק אותם.",
+        "tags": [
+          "backend",
+          "build"
+        ],
+        "severity": "medium",
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro\\steering\\structure.md",
+          "anchor": "Backend — .NET projects",
+          "line_range": [
+            28,
+            71
+          ]
+        },
+        "observed_at": "2026-12-13T18:52:35",
+        "id": "warn-002"
+      },
+      {
+        "type": "warning",
+        "title": "שינוי סכמת מסד הנתונים",
+        "summary": "אסור להוסיף EF Migrations. יש לעדכן את סקריפטי ה-SQL ולרענן את ה-scaffolding.",
+        "tags": [
+          "db",
+          "backend"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro\\steering\\tech.md",
+          "anchor": "Database schema",
+          "line_range": [
+            130,
+            140
+          ]
+        },
+        "observed_at": "2026-12-13T18:52:03",
+        "id": "warn-003"
+      },
+      {
+        "type": "warning",
+        "title": "שינוי כיוון פריסה",
+        "summary": "הסרת `dir=\"rtl\"` תשנה את כיוון הפריסה של האפליקציה, מה שיחייב בדיקה מחדש של CSS התלוי ב-RTL.",
+        "tags": [
+          "ui",
+          "rtl"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro\\steering\\specs\\ui-english-translation.md",
+          "anchor": "3.1 `index.html`",
+          "line_range": [
+            32,
+            43
+          ]
+        },
+        "observed_at": "2026-12-13T22:20:48",
+        "id": "warn-004"
+      },
+      {
+        "type": "warning",
+        "title": "תלות בשמות קטגוריות בעברית",
+        "summary": "מפתחות ב-HEADLINES map ומנגנון מיון (localeCompare) תלויים בשמות קטגוריות בעברית. שינוי עתידי לשמות באנגלית ידרוש עדכון קוד.",
+        "tags": [
+          "data",
+          "ui"
+        ],
+        "severity": "medium",
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro\\steering\\specs\\ui-english-translation.md",
+          "anchor": "6. Data vs. UI strings",
+          "line_range": [
+            276,
+            287
+          ]
+        },
+        "observed_at": "2026-12-13T22:20:48",
+        "id": "warn-005"
+      },
+      {
+        "type": "warning",
+        "title": "שינוי סכמת הבסיס",
+        "summary": "שינוי ב-SQL דורש עדכון ידני של המודלים או סריקה מחדש (scaffolding). אין להשתמש ב-EF Migrations.",
+        "tags": [
+          "db",
+          "backend"
+        ],
+        "severity": "high",
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\CLAUDE.md",
+          "anchor": "Database",
+          "line_range": [
+            30,
+            35
+          ]
+        },
+        "observed_at": "2026-12-13T18:15:05",
+        "id": "warn-006"
+      },
+      {
+        "type": "warning",
+        "title": "שימוש ב-RowVersion ל-Concurrency",
+        "summary": "עמודת RowVersion בטבלת המוצרים משמשת כ-Concurrency Token.",
+        "tags": [
+          "db",
+          "concurrency"
+        ],
+        "severity": "medium",
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\decisions.md",
+          "anchor": "8. עמודת `RowVersion` בטבלת המוצרים",
+          "line_range": [
+            51,
+            54
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:11",
+        "id": "warn-007"
+      },
+      {
+        "type": "warning",
+        "title": "מצב מנהלת לא מאובטח",
+        "summary": "מצב מנהלת בצד הלקוח בלבד, עם סיסמה קבועה ב-קוד. זה לא פתרון אבטחה אמיתי.",
+        "tags": [
+          "frontend",
+          "security"
+        ],
+        "severity": "high",
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\decisions.md",
+          "anchor": "35. \"מצב מנהלת\" בצד הלקוח בלבד",
+          "line_range": [
+            222,
+            232
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:11",
+        "id": "warn-008"
+      },
+      {
+        "type": "warning",
+        "title": "שימוש ב-RowVersion לניהול תחרותיות",
+        "summary": "עדכון מוצר משתמש ב-RowVersion כדי למנוע תחרותיות, אך יש לוודא שהלקוח שולח את הערך הנכון.",
+        "tags": [
+          "concurrency",
+          "backend"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\project-notes.md",
+          "anchor": "לוגיקה ונקודות חשובות בשרת",
+          "line_range": [
+            41,
+            47
+          ]
+        },
+        "observed_at": "2026-12-13T18:39:22",
+        "id": "warn-009"
+      },
+      {
+        "type": "warning",
+        "title": "מחיקת מוצר עלולה לגרום לשגיאות 500",
+        "summary": "אם מוחקים את הטעינה המפורשת ב-`ProductRepository.AddAsync`, `ToDto()` יקבל שדות ריקים וייזרק `NullReferenceException`.",
+        "tags": [
+          "backend",
+          "db"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\warnings.md",
+          "anchor": "1. `ProductRepository.AddAsync`: הטעינה המפורשת אחרי השמירה",
+          "line_range": [
+            9,
+            13
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:35",
+        "id": "warn-010"
+      },
+      {
+        "type": "warning",
+        "title": "שינוי במנגנון ה-Concurrency עלול לגרום לדריסת נתונים",
+        "summary": "אסור לשנות את הטיפול ב-`RowVersion` ב-DTO או בלקוח, אחרת עדכונים מקבילים ידרסו זה את זה.",
+        "tags": [
+          "backend",
+          "concurrency"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\warnings.md",
+          "anchor": "3. מנגנון ה-Concurrency (`RowVersion`)",
+          "line_range": [
+            19,
+            27
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:35",
+        "id": "warn-011"
+      },
+      {
+        "type": "warning",
+        "title": "שינוי במיפוי החריגים ב-`GlobalExceptionHandler` ישבור את הלקוח",
+        "summary": "הלקוח נשען על סטטוסים ושדות ספציפיים לטיפול בשגיאות. שינוי בהם ישבור את הצגת השגיאות בלקוח.",
+        "tags": [
+          "backend",
+          "errors"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\warnings.md",
+          "anchor": "6. `GlobalExceptionHandler`: מיפוי החריגים לסטטוסים",
+          "line_range": [
+            37,
+            43
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:35",
+        "id": "warn-012"
+      },
+      {
+        "type": "warning",
+        "title": "שינוי ב-DTO מחייב עדכון ידני ב-TypeScript",
+        "summary": "ממשקי `models/product.ts` ו-`models/lookups.ts` נכתבו ידנית, וכל שינוי ב-DTO מחייב עדכון ידני בלקוח.",
+        "tags": [
+          "backend",
+          "frontend"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\warnings.md",
+          "anchor": "7. התאמה בין DTO בשרת לממשקי TypeScript בלקוח",
+          "line_range": [
+            44,
+            48
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:35",
+        "id": "warn-013"
+      },
+      {
+        "type": "warning",
+        "title": "Scaffold מחדש ידרוס את `HomeDesignContext` והמודלים",
+        "summary": "אם מוסיפים קוד ידני, עדיף להוסיף אותו ב-partial class נפרד.",
+        "tags": [
+          "backend",
+          "db"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\warnings.md",
+          "anchor": "9. `HomeDesignContext` ומחלקות המודל נוצרו ב-Scaffold",
+          "line_range": [
+            65,
+            68
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:35",
+        "id": "warn-014"
+      },
+      {
+        "type": "warning",
+        "title": "שינוי בסדר החדרים לפי Id ישפיע על הניווט והסצנות",
+        "summary": "סדר החדרים ב-`LookupRepository.GetRoomsAsync` קובע את סדר הניווט בכותרת ואת סדר הסצנות בדף הבית.",
+        "tags": [
+          "data",
+          "ui"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\warnings.md",
+          "anchor": "10. סדר החדרים לפי Id",
+          "line_range": [
+            69,
+            72
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:35",
+        "id": "warn-015"
+      },
+      {
+        "type": "warning",
+        "title": "שינוי שם חדר במסד הנתונים ישבור את הכותרת בדף הבית",
+        "summary": "המילון `HEADLINES` ב-`home.ts` ממופה לפי שם החדר בעברית. שינוי שם יגרום לכותרת כללית.",
+        "tags": [
+          "frontend",
+          "rtl"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\warnings.md",
+          "anchor": "11. שמות החדרים בדף הבית",
+          "line_range": [
+            73,
+            76
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:35",
+        "id": "warn-016"
+      },
+      {
+        "type": "warning",
+        "title": "שינוי ב-`WebsiteUrl` של חנות ישבור עריכת מוצרים",
+        "summary": "עריכה של מוצר קיים תיכשל אם משנים את `WebsiteUrl` של החנות בלי לעדכן את הקישורים של המוצרים.",
+        "tags": [
+          "data",
+          "validation"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\warnings.md",
+          "anchor": "12. חוק \"הקישור מתחיל בכתובת החנות\"",
+          "line_range": [
+            77,
+            80
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:35",
+        "id": "warn-017"
+      },
+      {
+        "type": "warning",
+        "title": "כתובות ופורטים קשורים זה לזה",
+        "summary": "שינוי ב-`API_URL`, בפרופיל ה-`https` או ב-CORS מחייב עדכון של האחרים.",
+        "tags": [
+          "config",
+          "backend"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\warnings.md",
+          "anchor": "13. כתובות ופורטים קשורים זה לזה",
+          "line_range": [
+            81,
+            89
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:35",
+        "id": "warn-018"
+      },
+      {
+        "type": "warning",
+        "title": "SHEIN חוסם קריאה אוטומטית",
+        "summary": "האתר SHEIN חוסם גישה אוטומטית, מה שמונע איסוף מוצרים אוטומטי. קישורים ותמונות קיימים עלולים להפסיק לעבוד.",
+        "tags": [
+          "external-stores",
+          "data"
+        ],
+        "severity": "medium",
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\warnings.md",
+          "anchor": "23ב. SHEIN חוסם קריאה אוטומטית",
+          "line_range": [
+            141,
+            145
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:35",
+        "id": "warn-019"
+      },
+      {
+        "type": "warning",
+        "title": "קידוד לא תקין ב-HomeDesignDb.sql",
+        "summary": "הקובץ HomeDesignDb.sql שמור בקידוד Windows-1255, מה שעלול לגרום להצגת טקסט עברי כג'יבריש. יש להמיר ל-UTF-8 בזהירות.",
+        "tags": [
+          "db",
+          "rtl"
+        ],
+        "severity": "high",
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\warnings.md",
+          "anchor": "24. קידוד הקבצים של סקריפטי ה-SQL",
+          "line_range": [
+            146,
+            148
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:35",
+        "id": "warn-020"
+      }
+    ],
+    "open_issue": [
+      {
+        "type": "open_issue",
+        "title": "תמונות מוצרים עם בעיות",
+        "summary": "שלוש תמונות מוצרים עם בעיות: אחת עם ווטרמרק של מוכר, שתיים לא נטענות.",
+        "tags": [
+          "images"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro\\steering\\product.md",
+          "anchor": "Known limitations (product scope)",
+          "line_range": [
+            40,
+            46
+          ]
+        },
+        "observed_at": "2026-12-13T18:50:59",
+        "id": "issue-001"
+      },
+      {
+        "type": "open_issue",
+        "title": "בדיקת יחידה כושלת",
+        "summary": "בדיקת ה-Scaffold ב-app.spec.ts נכשלת - ראה תיעוד ב-open-issues.",
+        "tags": [
+          "testing",
+          "frontend"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro\\steering\\structure.md",
+          "anchor": "Frontend — Angular (`home-design-client/`)",
+          "line_range": [
+            72,
+            116
+          ]
+        },
+        "observed_at": "2026-12-13T18:52:35",
+        "id": "issue-002"
+      },
+      {
+        "type": "open_issue",
+        "title": "אימות סיסמת מנהל בצד הלקוח",
+        "summary": "סיסמת המנהל מאוחסנת ב-sessionStorage ונבדקת בקליינט - יש לשקול העברה לאימות שרת.",
+        "tags": [
+          "security",
+          "auth"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro\\steering\\tech.md",
+          "anchor": "State and services",
+          "line_range": [
+            108,
+            113
+          ]
+        },
+        "observed_at": "2026-12-13T18:52:03",
+        "id": "issue-003"
+      },
+      {
+        "type": "open_issue",
+        "title": "עדכון מפתחות מפת HEADLINES",
+        "summary": "לאחר עדכון שמות החדרים לאנגלית, יש לעדכן גם את המפתחות במפת `HEADLINES` ב-`home.ts`.",
+        "tags": [
+          "ui",
+          "i18n"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro\\steering\\specs\\ui-english-translation.md",
+          "anchor": "4.3 `pages/home/home.ts` — `HEADLINES` map",
+          "line_range": [
+            93,
+            107
+          ]
+        },
+        "observed_at": "2026-12-13T22:20:48",
+        "id": "issue-004"
+      },
+      {
+        "type": "open_issue",
+        "title": "תרגום הודעות שגיאה ב-BLL",
+        "summary": "הודעות שגיאה ב-BLL עדיין בעברית ומוצגות ישירות למשתמש. דורש משימה נפרדת בצד השרת לתרגום.",
+        "tags": [
+          "backend",
+          "errors",
+          "i18n"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro\\steering\\specs\\ui-english-translation.md",
+          "anchor": "7. Backend DTO messages",
+          "line_range": [
+            288,
+            295
+          ]
+        },
+        "observed_at": "2026-12-13T22:20:48",
+        "id": "issue-005"
+      },
+      {
+        "type": "open_issue",
+        "title": "תיקון בדיקת יחידה ב-Frontend",
+        "summary": "בדיקת ה-app.spec.ts נכשלת כי היא מצפה ל-h1 לא קיים. יש לעדכן את הבדיקה או את הממשק.",
+        "tags": [
+          "frontend",
+          "testing"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\CLAUDE.md",
+          "anchor": "Frontend architecture",
+          "line_range": null
+        },
+        "observed_at": "2026-12-13T18:15:05",
+        "id": "issue-006"
+      },
+      {
+        "type": "open_issue",
+        "title": "Endpoint לסינון לפי חדר לא בשימוש",
+        "summary": "הלקוח לא משתמש ב-Endpoint לסינון מוצרים לפי חדר.",
+        "tags": [
+          "api",
+          "frontend"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\decisions.md",
+          "anchor": "24. Endpoint לסינון לפי חדר",
+          "line_range": [
+            166,
+            171
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:11",
+        "id": "issue-007"
+      },
+      {
+        "type": "open_issue",
+        "title": "פסי התקדמות לא ב-RTL",
+        "summary": "פסי ההתקדמות בדף הבית לא מכבדים את הכיוון ב-RTL.",
+        "tags": [
+          "frontend",
+          "rtl"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\decisions.md",
+          "anchor": "39. ממשק בעברית ובכיוון RTL",
+          "line_range": [
+            253,
+            259
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:11",
+        "id": "issue-008"
+      },
+      {
+        "type": "open_issue",
+        "title": "פסי התקדמות בכיוון לא נכון ב-RTL",
+        "summary": "פסי ההתקדמות בדף הבית מתמלאים משמאל לימין במקום מימין לשמאל, בניגוד להנחיות ה-RTL.",
+        "tags": [
+          "ui",
+          "rtl"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\open-issues.md",
+          "anchor": "0א. פסי ההתקדמות בדף הבית מתמלאים בכיוון ההפוך",
+          "line_range": [
+            11,
+            15
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:35",
+        "id": "issue-009"
+      },
+      {
+        "type": "open_issue",
+        "title": "קישורים מ-SHEIN שלא יובאו",
+        "summary": "20 קישורים נוספים מ-SHEIN לא יובאו עקב חסימת האתר, ונשארו מחוץ ל-Batch 1.",
+        "tags": [
+          "data",
+          "external-stores"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\open-issues.md",
+          "anchor": "0ב. 20 קישורים מ-SHEIN לא יובאו",
+          "line_range": [
+            16,
+            19
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:35",
+        "id": "issue-010"
+      },
+      {
+        "type": "open_issue",
+        "title": "מעט מוצרים בחלק מהחדרים",
+        "summary": "בחדרים מסוימים יש מעט מוצרים, מה שעלול לגרום להיעלמותם מהדף אם חלק מהמוצרים יסומנו כלא זמינים.",
+        "tags": [
+          "data"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\open-issues.md",
+          "anchor": "0ג. מעט מוצרים בחלק מהחדרים",
+          "line_range": [
+            20,
+            25
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:35",
+        "id": "issue-011"
+      },
+      {
+        "type": "open_issue",
+        "title": "בעיות בתמונות מוצרים",
+        "summary": "תמונות של מוצרים מסוימים מכילות כיתוב לא רצוי או לא נטענות, ומציגות placeholder.",
+        "tags": [
+          "images"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\open-issues.md",
+          "anchor": "0ד. בעיות בתמונות של מוצרים",
+          "line_range": [
+            26,
+            31
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:35",
+        "id": "issue-012"
+      },
+      {
+        "type": "open_issue",
+        "title": "סקריפט מחיקת נתונים חסר",
+        "summary": "הסקריפט `DeleteDemoData.sql` חסר בעותק הפרויקט, מה שמונע בנייה מחדש של מסד הנתונים.",
+        "tags": [
+          "build",
+          "db"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\open-issues.md",
+          "anchor": "0ה. הסקריפט `DeleteDemoData.sql` חסר בעותק",
+          "line_range": [
+            32,
+            35
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:35",
+        "id": "issue-013"
+      },
+      {
+        "type": "open_issue",
+        "title": "בדיקת יחידה נכשלת בלקוח",
+        "summary": "בדיקת היחידה הקיימת בלקוח נכשלת עקב אי התאמה בין הקוד לבדיקה, וחוסר ב-`provideHttpClient`.",
+        "tags": [
+          "testing",
+          "frontend"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\open-issues.md",
+          "anchor": "1. בדיקת היחידה הקיימת בלקוח נכשלת",
+          "line_range": [
+            36,
+            41
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:35",
+        "id": "issue-014"
+      },
+      {
+        "type": "open_issue",
+        "title": "הודעות ולידציה באנגלית",
+        "summary": "הודעות הוולידציה בשרת כתובות באנגלית, בניגוד לשאר הממשק בעברית.",
+        "tags": [
+          "i18n",
+          "validation"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\open-issues.md",
+          "anchor": "2. הודעות הוולידציה בשרת באנגלית",
+          "line_range": [
+            42,
+            46
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:35",
+        "id": "issue-015"
+      },
+      {
+        "type": "open_issue",
+        "title": "מצב מנהלת לא מאובטח",
+        "summary": "מצב המנהלת משתמש בסיסמה חשופה בקוד הלקוח, ללא אימות בצד השרת.",
+        "tags": [
+          "security",
+          "auth"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\open-issues.md",
+          "anchor": "3. \"מצב מנהלת\" לא מאובטח",
+          "line_range": [
+            47,
+            51
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:35",
+        "id": "issue-016"
+      },
+      {
+        "type": "open_issue",
+        "title": "טיפול לא עקבי ב-404 במחיקה",
+        "summary": "מחיקה מדף המוצר לא מטפלת ב-404 באופן עקבי עם דף החנות.",
+        "tags": [
+          "errors",
+          "frontend"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\open-issues.md",
+          "anchor": "4. מחיקה מדף המוצר לא מטפלת ב-404",
+          "line_range": [
+            52,
+            56
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:35",
+        "id": "issue-017"
+      },
+      {
+        "type": "open_issue",
+        "title": "Endpoint סינון לא בשימוש",
+        "summary": "ה-Endpoint לסינון מוצרים לפי חדר לא בשימוש בלקוח, למרות שהוא קיים בשרת.",
+        "tags": [
+          "api",
+          "frontend"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\open-issues.md",
+          "anchor": "5. ה-Endpoint שמסנן לפי חדר לא בשימוש",
+          "line_range": [
+            57,
+            61
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:35",
+        "id": "issue-018"
+      },
+      {
+        "type": "open_issue",
+        "title": "חסרים מוצרים בחדרים מסוימים",
+        "summary": "בחדרי השינה והמטבח יש מעט מוצרים, יש להוסיף עוד מוצרים לחדרים אלה.",
+        "tags": [
+          "data"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\project-notes.md",
+          "anchor": "מה עוד פתוח",
+          "line_range": [
+            61,
+            68
+          ]
+        },
+        "observed_at": "2026-12-13T18:39:22",
+        "id": "issue-019"
+      },
+      {
+        "type": "open_issue",
+        "title": "סיסמת \"מצב מנהלת\" חשופה בקוד הלקוח",
+        "summary": "הסיסמה נמצאת כטקסט גלוי ב-`admin-mode.service.ts`, וכל מי שפותח את כלי המפתח בדפדפן יכול לראות אותה.",
+        "tags": [
+          "security",
+          "frontend"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\warnings.md",
+          "anchor": "14. סיסמת \"מצב מנהלת\" כתובה בקוד הלקוח",
+          "line_range": [
+            92,
+            97
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:35",
+        "id": "issue-020"
+      },
+      {
+        "type": "open_issue",
+        "title": "ה-API פתוח לגמרי ללא אימות או הרשאות",
+        "summary": "כל מי שמגיע ל-API יכול להוסיף, לערוך ולמחוק מוצרים ישירות, בלי לעבור דרך \"מצב מנהלת\".",
+        "tags": [
+          "security",
+          "api"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\warnings.md",
+          "anchor": "15. ה-API פתוח לגמרי",
+          "line_range": [
+            98,
+            101
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:35",
+        "id": "issue-021"
+      },
+      {
+        "type": "open_issue",
+        "title": "אין הגבלה על כתובות תמונה חיצוניות",
+        "summary": "`ImageUrl` יכול להיות כל URL, מה שעלול לגרום לבעיות אם החנות מוחקת את התמונה או חוסמת Hotlinking.",
+        "tags": [
+          "images",
+          "external-stores"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\warnings.md",
+          "anchor": "16. אין הגבלה על כתובות תמונה חיצוניות",
+          "line_range": [
+            102,
+            108
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:35",
+        "id": "issue-022"
+      },
+      {
+        "type": "open_issue",
+        "title": "חסר הקובץ DeleteDemoData.sql",
+        "summary": "הקובץ DeleteDemoData.sql לא נמצא בעותק הנוכחי של הפרויקט. יש להעתיקו מהפרויקט המקורי כדי לבנות את מסד הנתונים מחדש.",
+        "tags": [
+          "db"
+        ],
+        "severity": null,
+        "source": {
+          "tool": "claude_code",
+          "file": "HomeDesign\\.claude\\docs\\warnings.md",
+          "anchor": "23א. סדר הרצת הסקריפטים",
+          "line_range": [
+            136,
+            140
+          ]
+        },
+        "observed_at": "2026-12-13T18:40:35",
+        "id": "issue-023"
+      }
+    ]
+  }
+}
